@@ -1,21 +1,25 @@
-CC = gcc
-CFLAGS = -Wall -Wextra -g -Iinclude
+CC      := gcc
+CFLAGS  := -Wall -Wextra -std=c11 -Iinclude
+TARGET  := datamon
 
-TARGET = datamon
-SRCS = $(wildcard src/*.c)
-OBJS = $(SRCS:.c=.o)
+SRCS    := $(wildcard src/*.c)
+OBJS    := $(SRCS:src/%.c=build/%.o)
+
+.PHONY: all run clean
 
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(TARGET)
+	$(CC) $(OBJS) -o $@
 
-src/%.o: src/%.c
+build/%.o: src/%.c | build
 	$(CC) $(CFLAGS) -c $< -o $@
 
-# Ejecutar siempre desde la raiz para que encuentre data/ y saves/
+build:
+	mkdir -p build
+
 run: $(TARGET)
 	./$(TARGET)
 
 clean:
-	rm -f $(OBJS) $(TARGET)
+	rm -rf build $(TARGET)

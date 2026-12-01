@@ -1,0 +1,6 @@
+justie
+EQUIPO 2
+- Dewgong 5 0
+- Vulpix 18 35
+MOCHILA 1
+- healthPotion 3

@@ -11,7 +11,7 @@ mov *movimientoshasheados[151];
 int fhash(char cadena[])
 {
     int hasheo = 0;
-    for (int i = 0; i < strlen(cadena); i++)
+    for (size_t i = 0; cadena[i] != '\0'; i++)
         hasheo += (unsigned char)cadena[i] * 7;
     return hasheo % 151;
 }
@@ -25,7 +25,7 @@ void leermovimientos(void)
     for (int i = 0; i < 151; i++)
         movimientoshasheados[i] = NULL;
 
-    arch = fopen("data/movements.txt", "rt");
+    arch = fopen("data/movements.txt", "r");
     if (arch != NULL)
     {
         for (int i = 0; i < 72; i++)
@@ -162,20 +162,20 @@ void arena(void)
             case 5:
                 print_team();
                 printf("\nIngrese numero o nombre del nuevo peleador: ");
-                if (scanf("%49s", choice) != 1) return;
+                if (scanf("%49s", choice) != 1)
+                    return;
                 getchar();
                 select_fighter(choice);
                 break;
             case 6:
                 print_backpack();
                 printf("\nIngrese numero o nombre de pocion: ");
-                if (scanf("%49s", choice) != 1) return;
+                if (scanf("%49s", choice) != 1)
+                    return;
                 getchar();
-                {
-                    int num = atoi(choice);
-                    if (num >= 1 && num <= player.backpack.itemQuantity)
-                        strcpy(choice, player.backpack.items[num - 1].name);
-                }
+                int num = atoi(choice);
+                if (num >= 1 && num <= player.backpack.itemQuantity)
+                    strcpy(choice, player.backpack.items[num - 1].name);
                 use_potion(choice);
                 break;
             default:
@@ -226,7 +226,8 @@ void arena(void)
                     {
                         print_team();
                         printf("\nElige otro DataMon disponible: ");
-                        if (scanf("%49s", choice) != 1) return;
+                        if (scanf("%49s", choice) != 1)
+                            return;
                         getchar();
                         select_fighter(choice);
                     }

@@ -54,7 +54,7 @@ void saveGame(Player player) {
 
     char filePath[100];
     snprintf(filePath, sizeof(filePath), "saves/%s.txt", player.name);
-    FILE *save = fopen(filePath, "wt");
+    FILE *save = fopen(filePath, "w");
 
     if (save != NULL)
     {
@@ -76,7 +76,7 @@ void loadGame(Player *player) {
 
     char filePath[100];
     snprintf(filePath, sizeof(filePath), "saves/%s.txt", player->name);
-    FILE *save = fopen(filePath, "rt");
+    FILE *save = fopen(filePath, "r");
 
     if (save == NULL)
     {
@@ -128,7 +128,7 @@ void loadGame(Player *player) {
 }
 
 void readStats() {
-    FILE *arch = fopen("data/ranking.txt", "rt");
+    FILE *arch = fopen("data/ranking.txt", "r");
     if (arch == NULL) {
         printf("No hay registros en el ranking todavia.\n");
         return;
@@ -151,7 +151,7 @@ void updateRanking(Player *player) {
     int count = 0;
 
     // 1. Leer registros existentes (si el archivo ya existe)
-    FILE *arch = fopen("data/ranking.txt", "rt");
+    FILE *arch = fopen("data/ranking.txt", "r");
     if (arch != NULL) {
         while (count < 10 && fscanf(arch, "%29s %d %d",
                list[count].name, &list[count].wins,
@@ -192,7 +192,7 @@ void updateRanking(Player *player) {
     }
 
     // 4. Sobrescribir ranking.txt con la tabla ya ordenada
-    arch = fopen("data/ranking.txt", "wt");
+    arch = fopen("data/ranking.txt", "w");
     if (arch == NULL) {
         printf("Error al guardar el ranking.\n");
         return;
@@ -218,7 +218,7 @@ static int parsePokemonLine(const char *line, Pokemon *p)
 
 Pokemon *searchPokemon(const char *name)
 {
-    FILE *arch = fopen("data/pokemons.txt", "rt");
+    FILE *arch = fopen("data/pokemons.txt", "r");
     if (arch == NULL) return NULL;
 
     Pokemon *pokemon = (Pokemon *)calloc(1, sizeof(Pokemon));
@@ -241,7 +241,7 @@ Pokemon *searchPokemon(const char *name)
 
 Pokemon *randomPokemon(void)
 {
-    FILE *arch = fopen("data/pokemons.txt", "rt");
+    FILE *arch = fopen("data/pokemons.txt", "r");
     if (arch == NULL) return NULL;
 
     Pokemon *pokemon = (Pokemon *)calloc(1, sizeof(Pokemon));

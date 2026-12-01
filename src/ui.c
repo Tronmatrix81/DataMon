@@ -9,7 +9,7 @@
 #else
     #include <termios.h>
     #include <unistd.h>
-    #define CLEAR system("clear")
+    #define CLEAR printf("\033[2J\033[H")
 #endif
 
 enum Tecla { TECLA_ARRIBA = 1, TECLA_ABAJO, TECLA_ENTER, TECLA_OTRA };
